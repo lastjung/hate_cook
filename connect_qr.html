@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Connect to Hate Cook App</title>
+    <style>
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        background-color: #f0f0f0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+      }
+      .card {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        text-align: center;
+      }
+      h1 {
+        margin-bottom: 20px;
+        color: #333;
+      }
+      #qrcode {
+        margin: 20px auto;
+      }
+      .url {
+        margin-top: 20px;
+        padding: 10px 20px;
+        background: #eee;
+        border-radius: 8px;
+        font-family: monospace;
+        font-size: 1.2em;
+      }
+      .instruction {
+        color: #666;
+        margin-top: 20px;
+      }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  </head>
+  <body>
+    <div class="card">
+      <h1>📱 Scan with iPhone Camera</h1>
+      <div id="qrcode"></div>
+      <div class="url">exp://192.168.88.6:8081</div>
+      <p class="instruction">
+        1. Open <strong>Camera</strong> app on iPhone<br />2. Scan this code<br />3.
+        Open in <strong>Expo Go</strong>
+      </p>
+    </div>
+    <script>
+      new QRCode(document.getElementById("qrcode"), {
+        text: "exp://192.168.88.6:8081",
+        width: 300,
+        height: 300,
+        colorDark: "#000000",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H,
+      });
+    </script>
+  </body>
+</html>
